@@ -1,5 +1,5 @@
 Wiki
 ====
 
-[[Arena Gambling Game]]
-[[Bootstrapping The Arena]]
+* [[Arena Gambling Game]]
+* [[Bootstrapping The Arena]]
