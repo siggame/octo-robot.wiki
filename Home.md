@@ -1,1 +1,5 @@
-Welcome to the octo-robot wiki!
+Wiki
+====
+
+[[Arena Gambling Game]]
+[[Bootstrapping The Arena]]
