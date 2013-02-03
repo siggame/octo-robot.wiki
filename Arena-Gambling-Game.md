@@ -14,10 +14,10 @@ appropriately, with bettors being informed the next time they hit the
 web service.
 
 Things:
-\* I really don’t want to provide any code for this. Give em the web API
+* I really don’t want to provide any code for this. Give em the web API
 and let em run with it.
-\* I want the teams to be using an AI to do this. I have an idea for how
+* I want the teams to be using an AI to do this. I have an idea for how
 to ensure that.
-\* I’d like to advertise that we’re doing this, with the web API
+* I’d like to advertise that we’re doing this, with the web API
 released well ahead of time, so teams (Wallace really) that want to do
 this can have their AI ready ahead of time.
