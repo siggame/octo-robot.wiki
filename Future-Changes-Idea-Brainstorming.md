@@ -1,16 +1,15 @@
 ## 1. Smart workers/varying gladiator numbers
 
     a. Amazon EC2 gladiator instances have an idea of up coming workload.
-
-        the gladiators adjust themselves
+        i. the gladiators adjust themselves
             start up and termination
             only start up
             only termination
 
     b. The arena head node knows what the workload is
-        starts gladiators and terminates gladiators
-        only starts gladiators
-        only terminates gladiators
+        i. starts gladiators and terminates gladiators
+        ii. only starts gladiators
+        iii. only terminates gladiators
 
     c. The arena head node is notified of upcoming workload and prepares for it.
         Prepares: refer to part b.
