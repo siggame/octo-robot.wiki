@@ -4,4 +4,4 @@ Wiki
 * [[Arena]]
 * [[Arena Gambling Game]]
 * [[Bootstrapping The Arena]]
-* [[Future Ideas (Brainstorming)]]
+* [[Future Ideas (Brain storming)]]
