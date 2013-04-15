@@ -16,3 +16,8 @@
 
 ## 2. More monitoring options on website or simplification of the monitoring
     a. easy to tell what gladiators are currently running 
+
+
+
+## The depends category 
+    One arena for multiple games 
