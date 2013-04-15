@@ -18,7 +18,7 @@ Phase 2: Boostrapping django
 ----------------------------
 
 Since the manage.py and settings.py are not in tracking, once you clone,
-you will to start a project to create those. Additionally, the code in
+you will need to start a project to create those. Additionally, the code in
 the repository expects to be in an app called thunderdome, but cloning
 it directly will result in a folder called arena. To get around this I
 did the following:
