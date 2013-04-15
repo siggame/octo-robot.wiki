@@ -19,5 +19,12 @@
 
 
 
-## The depends category 
+## The depends category (the category where things depend on other things)
     One arena for multiple games 
+       
+       The Game model might need a game type attribute
+       Depend on how the new server functions
+          archiver might need to know what type of game was run by a gladiator
+          certain gladiators might only be able to run certain games
+          might need different beanstalk-tubes for each game type
+       
