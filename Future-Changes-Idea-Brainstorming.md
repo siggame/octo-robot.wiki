@@ -14,9 +14,12 @@
     c. The arena head node is notified of upcoming workload and prepares for it.
         Prepares: refer to part b.
 
-## 2. More monitoring options on website or simplification of the monitoring
-    a. easy to tell what gladiators are currently running 
-
+## 2. More monitoring options
+    a. Simplification
+        1. what gladiators are currently running 
+        
+         
+    b. Addition
 
 
 ## The depends category (the category where things depend on other things)
@@ -27,4 +30,4 @@
           archiver might need to know what type of game was run by a gladiator
           certain gladiators might only be able to run certain games
           might need different beanstalk-tubes for each game type
-       
+          might want to show what game type a gladiator is running
