@@ -16,11 +16,14 @@
 
 ## 2. More monitoring options
     a. Simplification
-        1. what gladiators are currently running 
+        1. what game gladiators are currently running, remove clutter on health page
         
          
     b. Addition
-
+        1. have a tournament page, that when a tournament is run, shows all the matches in a tournament on its own page. maybe make it viewer friendly, but not necessary in the slightest.
+    
+    c. unknown category
+        1. authenticate the ratings, ensure ratings don't exceed a limit.
 
 ## The depends category (the category where things depend on other things)
     One arena for multiple games 
@@ -31,3 +34,26 @@
           certain gladiators might only be able to run certain games
           might need different beanstalk-tubes for each game type
           might want to show what game type a gladiator is running
+
+## How automated should the arena be?
+    Can launch new gladiator instances when needed.
+    Can have gladiators receive any/all updates if server/client team needs to be updated.
+        server updating
+            wallace's idea, when server gets push, post-receive hook, curls the arena into pulling the new server version, would then need to move replace all the gladiator package stuff
+            if the new server structure is in its own git repo, like wisely was mentioning, have arena head node tell gladiators to git pull, along with updating its own package.
+        client updating
+            I'm not sure if there is anything that needs to be done for this
+
+## More use of github
+    Should definitely make sure pull requests are followed.
+
+## Unit tests?
+    Possible that unit tests can ensure that there is less errors, but might be hard to create.
+
+## Modular-ability-ness-yaa...
+    In case of some huge migration, have things be modular to reduce amount of potential links.
+    Gladiators
+       gladiators have credentials and super info, might not want to pass that around.
+       if gladiator startup script has all info then any computer could be a gladiator? currently gladiators have keys to stop this.
+    
+       
