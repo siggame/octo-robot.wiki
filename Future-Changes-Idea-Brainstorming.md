@@ -44,6 +44,16 @@
         client updating
             I'm not sure if there is anything that needs to be done for this
 
+## Multi threading 
+    Should competitors be allowed to multithread
+       This seems like an ok feature, but what rules would be needed.
+    How to detect multithreading
+    Should a multithreaded ai be able to versus a single threaded ai
+    If a multithreaded ai is using up resources from the other ai what should be done?
+        Maybe have a couple gladiators that specifically run multithreaded ais
+        maybe stop the ai from using multithread
+        
+
 ## More use of github
     Should definitely make sure pull requests are followed.
 
