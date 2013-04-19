@@ -35,7 +35,7 @@
           might need different beanstalk-tubes for each game type
           might want to show what game type a gladiator is running
 
-## How automated should the arena be?
+## 3. How automated should the arena be?
     Can launch new gladiator instances when needed.
     Can have gladiators receive any/all updates if server/client team needs to be updated.
         server updating
@@ -43,6 +43,10 @@
             if the new server structure is in its own git repo, like wisely was mentioning, have arena head node tell gladiators to git pull, along with updating its own package.
         client updating
             I'm not sure if there is anything that needs to be done for this
+
+## 4. Better scheduler along with visualizing arena games for competitors 
+    multiple tubes for each competitor
+    maybe have the scheduler, schedule needy games (like before, but instead of random, by new client stats), such that it keeps each tube "filled"
 
 ## Multi threading 
     Should competitors be allowed to multithread
