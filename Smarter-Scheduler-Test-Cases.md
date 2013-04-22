@@ -8,8 +8,9 @@ These are future test cases I plan on executed to evaluate the effectiveness of 
     What happens if more than just one team does this?
 
 ## Shanking dah hour glass
-    how long does it take for the sand to settle, what does it take to re shake the sand. 
-    With what parameters and how long does it take for a the win rate predictions to settle.
+    how long does it take for the sand to settle.
+    what does it take to re shake the sand.
+    With what parameters and how long does it take for a the win rate predictions to settle along with how many teams.
     If someone submits a bit change in their ai how long does it take for the win rate predictions to re settle
 
 ## Where are you?!
