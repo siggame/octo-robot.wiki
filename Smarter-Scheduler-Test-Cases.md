@@ -1,10 +1,11 @@
 These are future test cases I plan on executed to evaluate the effectiveness of the smarter scheduler that was implemented after megaminerai 11, feel free to add to the list as I will also post results. 
 
-## unbendable syndrome
-this is when everyone is submitting better code, except for those nearly impossible clouds of floating steel.
+## Unbendable Syndrome
+This is when everyone is submitting better code, except for those nearly impossible clouds of floating steel.
     What happens when a team loses to everyone for a long time then finally submits golden code? 
     How long does it take for them to fight their actual peers? 
     What parameters affect this?
+    What happens if more than just one team does this?
 
 ## Shanking dah hour glass
 how long does it take for the sand to settle, what does it take to re shake the sand. 
