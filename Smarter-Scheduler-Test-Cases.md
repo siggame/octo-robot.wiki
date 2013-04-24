@@ -19,3 +19,10 @@ These are future test cases I plan on executed to evaluate the effectiveness of 
     How close does a team need to be to another team to fight them again compared to all the other teams around them.
     Are there cases where a team might be directly behind a team, but just can't fight them due to another team trailing them? 
     
+
+
+## Results 
+    ## Test one Shake dah hour glass.
+        Each team has their own number of games, but due to the current server dieing every once in awhile, not many games have been played over the past day. Here are few teams results, not sure of the best formatting. 
+        [[caulerpa-taxifolia]]
+        [[the-goldman-clause]]
