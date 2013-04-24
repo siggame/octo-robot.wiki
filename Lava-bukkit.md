@@ -1,5 +1,6 @@
     14 games vs visualizer - 0.71566801232
     35 games vs hot-mess - 0.514968666008
+    345 games vs lava-bukkit - 0.5
     27 games vs blue-team - 0.40758605551
     27 games vs the-guidettes - 0.351763577154
     6 games vs murica - 0.338574757813
