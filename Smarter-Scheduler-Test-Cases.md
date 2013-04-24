@@ -24,5 +24,6 @@ These are future test cases I plan on executed to evaluate the effectiveness of 
 ## Results 
     ## Test one Shake dah hour glass.
         Each team has their own number of games, but due to the current server dieing every once in awhile, not many games have been played over the past day. Here are few teams results, not sure of the best formatting. 
+        The test steps, all teams win rate predictions were set to 0.5 and let to run. These results were recorded 32 hours after the test started. 
         [[caulerpa-taxifolia]]
         [[the-goldman-clause]]
