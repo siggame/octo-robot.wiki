@@ -21,13 +21,13 @@ These are future test cases I plan on executed to evaluate the effectiveness of 
     
 
 
-## Results
-    ## Test one Shake dah hour glass.
-        Each team has their own number of games, but due to the current server dieing every once in awhile, not many games have been played over the past day. Here are few teams results, not sure of the best formatting. 
-        The test steps, all teams win rate predictions were set to 0.5 and let to run. These results were recorded 32 hours after the test started. 
-        Results, here are a few teams stats.
-        First column is the number of games played against the vs team, second column is the predicted win rate versus that team. 
-        [[caulerpa-taxifolia]]
-        [[the-goldman-clause]]
-        [[unbendable-steel-clouds]]
-        [[lava-bukkit]]
+## Results, Test One Shake dah hour glass. 
+    Each team has their own number of games, but due to the current server dieing every once in awhile, not many games have been played over the past day. Here are few teams results, not sure of the best formatting. 
+    The test steps, all teams win rate predictions were set to 0.5 and let to run. These results were recorded 32 hours after the test started. 
+    Results, here are a few teams stats.
+    First column is the number of games played against the vs team, second column is the predicted win rate versus that team. 
+* [[caulerpa-taxifolia]]
+* [[the-goldman-clause]]
+* [[unbendable-steel-clouds]]
+* [[lava-bukkit]]
+        
