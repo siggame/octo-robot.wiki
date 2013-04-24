@@ -22,12 +22,29 @@ These are future test cases I plan on executed to evaluate the effectiveness of 
 
 
 ## Results, Test One Shake dah hour glass. 
-    Each team has their own number of games, but due to the current server dieing every once in awhile, not many games have been played over the past day. Here are few teams results, not sure of the best formatting. 
-    The test steps, all teams win rate predictions were set to 0.5 and let to run. These results were recorded 32 hours after the test started. 
-    Results, here are a few teams stats.
-    First column is the number of games played against the vs team, second column is the predicted win rate versus that team. 
+Area of interest 
+* The number of games played versed another team over a 32 hour period. 
+
+Expected Results
+* The teams that are closer (both on the list and by win rate prediction) to team X have more games played compared to the teams that are farther away. 
+
+Problems
+* Turns out that the server being used dies every once in awhile, which severely reduces the number of games played over the 32 hour period. 
+
+Procedure
+1. All teams win rate predictions were set to 0.5
+2. Games were played over a 32 hour period. 
+
+Results
+* These results are recorded after the 32 hour period. 
+
+Here is just a few teams results. 
+
 * [[caulerpa-taxifolia]]
 * [[the-goldman-clause]]
 * [[unbendable-steel-clouds]]
-* [[lava-bukkit]]
-        
+* [[lava-bukkit]] 
+
+The other teams had a very similar pattern. 
+Possible conclusions
+The results do seem to indicate that more games were played against the team with a closer win rate prediction, shall do more tests to see if this carries over, hopefully can get a more stable server. 
