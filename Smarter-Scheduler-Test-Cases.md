@@ -26,6 +26,7 @@ Area of interest
 * The number of games played versed another team over a 32 hour period. 
 
 Expected Results
+* Over a period of time teams are going to converge to their average win/loss rating, which leads to the 2nd point. 
 * The teams that are closer (both on the list and by win rate prediction) to team X have more games played compared to the teams that are farther away. 
 
 Problems
