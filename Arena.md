@@ -21,8 +21,4 @@ a single point of failure.
 During the arena run, games are scheduled by first picking the
 competitor who’s most recently scheduled game is the least recently
 scheduled, with ties settled randomly. That competitor is then matched
-up with whichever competitor they have played least recently. This
-complicated by the fact that a competitor may not yet have submitted any
-code, or it may be known that their current code is broken. To account
-for this, only eligible competitors are checked by the arena scheduler,
-with a preprocessing step determining which competitors are eligible.
+up with whichever competitor they have played least recently.
