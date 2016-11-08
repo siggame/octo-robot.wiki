@@ -142,6 +142,7 @@ cd back to the base project directory, octo-robot
 ./bin/production makemigrations thunderdome
 ./bin/production migrate
 ./bin/production createsuperuser
+./bin/production collectstatic
 ```
 
 You should get a prompt asking for information about setting up a test user.
