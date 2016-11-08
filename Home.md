@@ -1,4 +1,4 @@
-Octo-robot
+Octo-Robot
 ====
 
 * [[Arena]]
