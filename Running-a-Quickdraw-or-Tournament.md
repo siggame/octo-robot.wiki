@@ -1,3 +1,5 @@
+#Octo-Robot
+
 1. Have Web Team turn off submissions
 2. Stop the scheduler
 3. Edit `autobuild_`<`quickdraw` or `tournament`>`.py` to have a unique tournament id
