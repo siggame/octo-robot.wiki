@@ -27,8 +27,8 @@ https://help.github.com/articles/generating-ssh-keys/
 2) Install all necessary libraries. Install all of these on the head node and the gladiators.
 
 ```
-sudo apt-get install libpq-dev python-dev libyaml-dev postgresql postgresql-contrib flex
-sudo apt-get install python-pip libffi-dev python-beanstalkc python-boto python-yaml libcurl4-openssl-dev
+sudo apt-get install libpq-dev python-dev libyaml-dev postgresql postgresql-contrib flex libffi-dev
+sudo apt-get install python-pip python-beanstalkc python-boto python-yaml libcurl4-openssl-dev
 sudo pip install cffi
 ```
 
