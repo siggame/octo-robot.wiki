@@ -215,7 +215,7 @@ After that file is set up:
 ```
  - cd octo-robot
  - sudo service nginx restart
- - ./bin/gunicorn --workers=<like 1.5 x number of cores on head node> --max-requests 1 arena.arena_wsgi:application
+ - ./bin/gunicorn --workers=<2 * number of cores + 1> --max-requests 5 --timeout=300 arena.arena_wsgi:application
 ```
 
 8) Checking out the website (Testing)
