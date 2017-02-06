@@ -1,0 +1,7 @@
+Complete "EZ Chess Setup" barring step 5.  If the regular scheduler is already running ("EZ Chess Setup" step 5), just throw a `Ctrl-c` at it.
+
+When running a tournament, make sure each machine running a gladiator has a **unique** external IP address, else human clients will get borked.
+
+To run a tournament, all you need is to do `./bin/python masterblaster/swissChessTourn.py`.  Use the `-h` flag to learn how to use it.
+
+If you want to prerun the AI vs. AI games, do `./bin/python masterblaster/scheduler_roundrobin.py`
