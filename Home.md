@@ -6,3 +6,4 @@ Octo-Robot
 * [[Setting up the Arena]]
 * [[Running a Quickdraw or Tournament]]
 * [[EZ Chess Setup]]
+* [[Chess Tournament Setup]]
