@@ -5,3 +5,5 @@ When running a tournament, make sure each machine running a gladiator has a **un
 To run a tournament, all you need is to do `./bin/python masterblaster/swissChessTourn.py`.  Use the `-h` flag to learn how to use it.
 
 If you want to prerun the AI vs. AI games, do `./bin/python masterblaster/scheduler_roundrobin.py`
+
+Scoreboards for during the tournament should become available at `<head node IP/URL>/mies/thunderdome/scoreboards` if everything is set up correctly.
