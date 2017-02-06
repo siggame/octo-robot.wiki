@@ -18,13 +18,7 @@ sudo apt-get update
 sudo apt-get upgrade
 ```
 
-1) Generate an SSH key for Github
-
-This link should tell you everything you need to do:
-
-https://help.github.com/articles/generating-ssh-keys/
-
-2) Install all necessary libraries. Install all of these on the head node and the gladiators.
+1) Install all necessary libraries. Install all of these on the head node and the gladiators.
 
 ```
 sudo apt-get install libpq-dev python-dev libyaml-dev postgresql postgresql-contrib flex libffi-dev
@@ -86,13 +80,13 @@ You need git so you can interface with GitHub
 sudo apt-get install git
 ```
 
-3) Clone the arena directory
+2) Clone the arena directory
 
 ```
 git clone git@github.com:siggame/octo-robot.git
 ```
 
-4) build the arena
+3) build the arena
 
 ```
 cd octo-robot
@@ -104,7 +98,7 @@ this will setup the project file for using a postgresql db
 using `make develop` instead will setup the arena for using a sqlitedb, this can be useful and easier to setup than the postgresdb. 
 
 
-5) Database setup
+4) Database setup
 
 If in step 4 you ran `make develop` then skip this step and procede to step 6. 
 
@@ -124,7 +118,7 @@ You'll be prompted for a password for a new role. Do record or make note of the 
 exit
 ```
 
-6) Database Initilization (django 1.8)
+5) Database Initilization (django 1.8)
 
 In the folder arena/settings is a file named production.py, this file will need to have the database information provided above.
 For production you'll need to edit the "ENGINE" field to 'django.db.backends.postgresql_psycopg2' where as for testing, you'll need to change "ENGINE" to be 'django.db.backends.sqlite3'. 
@@ -152,7 +146,7 @@ These steps are for running the database the very first time. If changes to the 
 I highly suggest reading the django tutorial where it goes through making a small application for doing polls/questions. Just note that where they use python manage.py you'll use either ./bin/development or ./bin/production depending on which you are doing. 
 
 
-7) Configure the Arena
+6) Configure the Arena
 
 Now that the database is up and the schema is set the arena will need some clients. This is currently the hardest part of setting up a test arena, as the website that provides clients to the arena is usually down during non MegaMinerAI times. Most of the production stuff should be setup as the default is to reach out the website and look for clients. This is all done based on the name of the game. The arena has some config settings that define what game it should be playing, what game clients to look for etc. These are stored in models / fixtures ArenaConfig.
 
@@ -164,7 +158,7 @@ There are some past configs that are available for the purpose of running old ga
 
 The selected config is denoted by which one is "active" check the database looking for which config is "active" if its not the one your look for it, switch that one to be the active one.
 
-8) Checking out the website (Production)
+7) Checking out the website (Production)
 
 nginx is complicated and is not in the scope of explination of this document, thus I point you to the nginx website and some if its documentation. The main nginx website is located at https://www.nginx.com and a beginners guide is located at http://nginx.org/en/docs/beginners_guide.html. I would highly suggest reading the beginners guide.
 
@@ -218,16 +212,16 @@ After that file is set up:
  - ./bin/gunicorn --workers=<2 * number of cores + 1> --max-requests 5 --timeout=300 arena.arena_wsgi:application
 ```
 
-8) Checking out the website (Testing)
+7) Checking out the website (Testing)
 
 Proceed to the root directory, octo-robot, and run the command `./bin/development runserver` This will set it up on 127.0.0.1:8000. If you want to define the ip and port run it like `./bin/development runserver 0.0.0.0:8000`.
 
 Then go to the website 127.0.0.1:8000/admin.
 This is the base url of the admin site that django provides. Here you'll need to enter the username and password that was provided in step 5. Then type go to 127.0.0.1:8000/mies/thunderdome, the site itself is very minimal. Click on the Settings button on the top left. On here you should see a Currently Active Settings, Select a config and an Available settings display.
 
-9) Create a new setting
+8) Create a new setting
 
-You need to set up the arena for the game you, as well as telling it where to connect for clients
+You need to set up the arena for the game you want, as well as telling it where to connect for clients
 
 Create a new setting:
 
@@ -278,22 +272,17 @@ To do this type in
 new_config.save()
 ```
 
-10) Get some test clients
-   - Aow that the database is up the arena will need some clients
+9) Get some test clients
+   - Now that the database is up the arena will need some clients
    - There is a file with some fake Spiders clients for testing purposes, 
    - This file can be located at https://gist.githubusercontent.com/Daniel17sep/3b149607b25fa6d25411e35bb3d31cc8/raw/ba46d161761da0196047f26e8fb35335b20ca3b9/Spiders_Test.txt
    - You can also make your own using whatever clients you like, just follow the format in test file
    - All that needs to be down now is to run `./bin/python masterblaster/utilities/update_clients_from_gist.py `and pass the url as parameter. 
    
-10) Get some real clients
-   - If setting up for an actual arena run, the arena will get the information from the webserver instead of a test file. 
-   - this is done as a multistep process. 
-    a) First obtain a user name and password from the webserver and enter them into the secret settings file. 
-    b) After which then you'll need to update the game name information and make sure the webserver url is correct. These are located in the arena/thunderdome/config.py file, 
-       - replace game_name with the game name type, this would be obtained from the webserver team, 
-       - same with client_prefix and api_url_template
+9) Get some real clients
+   - If setting up for an actual arena run, the arena will get the information from the webserver instead of a test file. All you need to do is obtain a user name and password from the website and enter them into the arena/settings/secret_settings.py file. 
 
-11) Start the beanstalkc
+10) Start the beanstalkc
 
 ```
 cd octo-robot/var/parts/beanstalkd/
@@ -301,9 +290,9 @@ make
 ./beanstalkd
 ```
 
-   This will start the beanstalkc deamon process that will do all the message passing between the different processes, this will start the process in the background and shouldn't involve anything else. If there is some error message like port is already binded or something then you'll need to figure out which program is the port specified then procceed to stop it then restart the beanstalkd process. 
+   This will start the beanstalkc deamon process that will do all the message passing between the different processes, this will start the process in the background and shouldn't involve anything else. If there is some error message like port is already binded or something then you'll need to figure out which program is the port specified then proceed to stop it then restart the beanstalkd process. 
 
-12) Start the scheduler 
+11) Start the scheduler 
 
 ```
 cd octo-robot
@@ -313,7 +302,7 @@ cd octo-robot
 
 Afterwhich the scheduler will use a whole terminal so create a new one
 
-13) Start the archiver
+12) Start the archiver
 
 ```
 cd octo-robot
@@ -323,7 +312,7 @@ cd octo-robot
 At this point the entire headnode should be setup, and all that is left is to create the gladiators to start playing the games. 
 Additionally there should be several games already scheduled, and some output on the scheduler indicating this. 
 
-14) Start a gladiator. 
+13) Start a gladiator. 
    - There is a file called generate_gladiator_package.py, this file was created to easy the difficulty of starting a gladiator. Normally one would have to download the server, and tar the server files and the files in the gladiator folder, this should do that for you you'll just need to pass in the parameter for where to find the MegaMinerAI repository that you'll want the server from.
 
 ```
@@ -341,7 +330,7 @@ This will create a replica of what a real gladiator would have.
 then one can go into the living_corders directory and 
 
 ```
-bash ./kick.sh
+bash kick.sh
 ```
 
 which will spinup a gladiator, which will then should begin runnning games. 
@@ -356,5 +345,5 @@ After which the gladiators can be started,
     - using `./bin/python masterblaster/spinup_arena_instances.py` (use --help to figure out what params you need). 
 These instructions have pretty much all assumed you are using the amazon ec2 instances, and have setup the proper permissions and have entered the correct keys and user names. 
 
-15) Monitoring 
+14) Monitoring 
    - At this point he arena should be running and you'll just have to do monitoring.
