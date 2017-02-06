@@ -225,6 +225,10 @@ Proceed to the root directory, octo-robot, and run the command `./bin/developmen
 Then go to the website 127.0.0.1:8000/admin.
 This is the base url of the admin site that django provides. Here you'll need to enter the username and password that was provided in step 5. Then type go to 127.0.0.1:8000/mies/thunderdome, the site itself is very minimal. Click on the Settings button on the top left. On here you should see a Currently Active Settings, Select a config and an Available settings display.
 
+9) Create a new setting
+
+You need to set up the arena for the game you, as well as telling it where to connect for clients
+
 Create a new setting:
 
 To do this run
@@ -262,7 +266,7 @@ new_config.api_port
 
 All of those are specific to what your setup looks like.
 
-The beanstalk_host refers what ip the beanstalkd process is running, (the beanstalkd will be explained later TODO add step number). Client prefix refers to the server location of where the git clients are stored. Typically they will be on the webserver, but for testing it most likely be github take a look at the testing_plants arena settings to get an idea for how the client prefix looks. I think currently its like git@github.com: the api_url_template is specific to the production and has to do with updating the clients. 
+The beanstalk_host refers what ip the beanstalkd process is running. Client prefix refers to the server location of where the git clients are stored. Typically they will be on the webserver, but for testing it most likely be github take a look at the testing_plants arena settings to get an idea for how the client prefix looks. I think currently its like git@github.com: the api_url_template is specific to the production and has to do with updating the clients. 
 
 In production the game name will be specific to what ever the website team comes up with, hopefully you can show this to them and they'll know what you are asking for, I believe they call it the game name slug
 
@@ -274,14 +278,14 @@ To do this type in
 new_config.save()
 ```
 
-9) Get some test clients
+10) Get some test clients
    - Aow that the database is up the arena will need some clients
    - There is a file with some fake Spiders clients for testing purposes, 
    - This file can be located at https://gist.githubusercontent.com/Daniel17sep/3b149607b25fa6d25411e35bb3d31cc8/raw/ba46d161761da0196047f26e8fb35335b20ca3b9/Spiders_Test.txt
    - You can also make your own using whatever clients you like, just follow the format in test file
    - All that needs to be down now is to run `./bin/python masterblaster/utilities/update_clients_from_gist.py `and pass the url as parameter. 
    
-9) Get some real clients
+10) Get some real clients
    - If setting up for an actual arena run, the arena will get the information from the webserver instead of a test file. 
    - this is done as a multistep process. 
     a) First obtain a user name and password from the webserver and enter them into the secret settings file. 
@@ -289,7 +293,7 @@ new_config.save()
        - replace game_name with the game name type, this would be obtained from the webserver team, 
        - same with client_prefix and api_url_template
 
-10) Start the beanstalkc
+11) Start the beanstalkc
 
 ```
 cd octo-robot/var/parts/beanstalkd/
@@ -299,7 +303,7 @@ make
 
    This will start the beanstalkc deamon process that will do all the message passing between the different processes, this will start the process in the background and shouldn't involve anything else. If there is some error message like port is already binded or something then you'll need to figure out which program is the port specified then procceed to stop it then restart the beanstalkd process. 
 
-11) Start the scheduler 
+12) Start the scheduler 
 
 ```
 cd octo-robot
@@ -309,7 +313,7 @@ cd octo-robot
 
 Afterwhich the scheduler will use a whole terminal so create a new one
 
-12) Start the archiver
+13) Start the archiver
 
 ```
 cd octo-robot
@@ -319,7 +323,7 @@ cd octo-robot
 At this point the entire headnode should be setup, and all that is left is to create the gladiators to start playing the games. 
 Additionally there should be several games already scheduled, and some output on the scheduler indicating this. 
 
-13) Start a gladiator. 
+14) Start a gladiator. 
    - There is a file called generate_gladiator_package.py, this file was created to easy the difficulty of starting a gladiator. Normally one would have to download the server, and tar the server files and the files in the gladiator folder, this should do that for you you'll just need to pass in the parameter for where to find the MegaMinerAI repository that you'll want the server from.
 
 ```
@@ -352,5 +356,5 @@ After which the gladiators can be started,
     - using `./bin/python masterblaster/spinup_arena_instances.py` (use --help to figure out what params you need). 
 These instructions have pretty much all assumed you are using the amazon ec2 instances, and have setup the proper permissions and have entered the correct keys and user names. 
 
-14) Monitoring 
+15) Monitoring 
    - At this point he arena should be running and you'll just have to do monitoring.
