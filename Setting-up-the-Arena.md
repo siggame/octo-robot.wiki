@@ -200,7 +200,7 @@ After installing nginx a config file will have to be made to let nginx know what
              add_header 'Access-Control-Allow-Origin' '*';
            }
          
-           location / {T
+           location / {
              try_files $uri @gunicorn;
            }
          }
