@@ -40,7 +40,7 @@ Node.js:
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm install 6.4.0
+nvm install 6.9.5
 ```
 Note that Node.js may (probably) needs to be installed globally on Amazon EC2
 
