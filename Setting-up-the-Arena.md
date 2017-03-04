@@ -194,7 +194,7 @@ After installing nginx a config file will have to be made to let nginx know what
              proxy_pass http://gunicorn;
              proxy_redirect off;
              proxy_read_timeout 5m;
-             proxy_set_header Host        $host;
+             proxy_set_header Host        $host:$server_port;
              proxy_set_header X-Real-IP   $remote_addr;
              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
              add_header 'Access-Control-Allow-Origin' '*';
