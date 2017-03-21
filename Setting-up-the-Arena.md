@@ -23,7 +23,7 @@ sudo apt-get upgrade
 ```
 sudo apt-get install libpq-dev python-dev libyaml-dev postgresql postgresql-contrib flex libffi-dev
 sudo apt-get install python-pip python-beanstalkc python-boto python-yaml libcurl4-openssl-dev
-sudo pip install cffi
+sudo pip install cffi django-bulk-update
 ```
 
 The webserver that is currently used is called nginx, make sure to install it with
