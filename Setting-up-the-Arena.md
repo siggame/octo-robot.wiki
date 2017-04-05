@@ -336,14 +336,16 @@ bash kick.sh
 which will spinup a gladiator, which will then should begin runnning games. 
     
 For actual running the arena its a bit more complicated. 
-The folder that the generate_gladiator_package creates will have to be targed as a tgz
+The folder that the generate_gladiator_package creates will have to be tared.
 Afterwhich the tar file has to be placed into the gladiator folder which may or may not exist in the static folder.
-Thus you should have var/static/gladiator/<tar_file>
+Thus you should have var/static/gladiator/gladiator_package.tgz
 Then you'll need to make sure that you have nginx all configured to use that folder as its static folder to serve files. 
  
 After which the gladiators can be started, 
     - using `./bin/python masterblaster/spinup_arena_instances.py` (use --help to figure out what params you need). 
 These instructions have pretty much all assumed you are using the amazon ec2 instances, and have setup the proper permissions and have entered the correct keys and user names. 
+
+TODO: Add info about setting up the gladiator AMI
 
 14) Monitoring 
    - At this point he arena should be running and you'll just have to do monitoring.
