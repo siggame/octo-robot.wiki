@@ -75,6 +75,12 @@ sudo apt-get update
 sudo apt-get install dotnet-sdk-2.2
 ```
 
+For the Python client, make sure Python 3 is installed plus:
+
+```
+sudo apt-get install python3-pip
+```
+
 You need git so you can interface with GitHub
 
 ```
