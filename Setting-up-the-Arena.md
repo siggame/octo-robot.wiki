@@ -3,7 +3,7 @@
 
 How to run the arena (Ubuntu 16.04)
 
-These will be very specific instructions on how to setup the arena for an actual tournament. There might be some slight differences when running this as a "test" arena, but those are typically for either convenience or pertain to other parts that are not functional before MegaminerAI starts. For testing and development, replace 'production' with 'development' in all commands.
+These will be very specific instructions on how to setup the arena for an actual tournament. _Note that these instructions are quite incomplete and possibly incorrect now that we are using Ophelia for the website._ There might be some slight differences when running this as a "test" arena, but those are typically for either convenience or pertain to other parts that are not functional before MegaminerAI starts. For testing and development, replace 'production' with 'development' in all commands.
 
 This will assume some basic knowledge about linux, and git. 
 All testing and development for the arena is currently being done in a linux environment, the current arena nodes are using Ubuntu 16.04
@@ -22,7 +22,7 @@ sudo apt-get upgrade
 
 ```
 sudo apt-get install libpq-dev python-dev libyaml-dev postgresql postgresql-contrib flex libffi-dev
-sudo apt-get install python-pip python-beanstalkc python-boto python-yaml libcurl4-openssl-dev
+sudo apt-get install python-pip python-beanstalkc python-boto python-yaml libcurl4-openssl-dev unzip
 sudo pip install cffi defusedxml "lxml>=3"
 ```
 
@@ -40,7 +40,7 @@ Node.js:
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
-nvm install 8.9.0
+nvm install 9.11.2
 ```
 Note that Node.js may (probably) needs to be installed globally on Amazon EC2
 
@@ -53,24 +53,26 @@ sudo apt-get install lua5.1 luajit lua-socket
 For the Java client you will need:
 
 ```
-sudo apt-get install openjdk-8-jdk maven icedtea-8-plugin
+sudo apt-get install openjdk-8-jdk-headless maven
 ```
 
 For the C++ client you will need:
 
 ```
-sudo apt-get install libboost-all-dev cmake
+sudo apt-get install cmake
 ```
 
 For the C# client you need:
 
-Lastest version of Mono, but Ubuntu default is out of date, so:
+Lastest version of dotnet
 
 ```
-sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
-echo "deb http://download.mono-project.com/repo/ubuntu xenial main" | sudo tee /etc/apt/sources.list.d/mono-official.list
+wget -q https://packages.microsoft.com/config/ubuntu/18.04/packages-microsoft-prod.deb
+sudo dpkg -i packages-microsoft-prod.deb
+sudo add-apt-repository universe
+sudo apt-get install apt-transport-https
 sudo apt-get update
-sudo apt-get install mono-devel mono-complete mono-dbg referenceassemblies-pcl ca-certificates-mono mono-xsp4
+sudo apt-get install dotnet-sdk-2.2
 ```
 
 You need git so you can interface with GitHub
@@ -250,6 +252,7 @@ There are a few other parameters that can also be important depending on what yo
 ```
 new_config.beanstalk_host ('= "localhost"' for testing)
 new_config.client_prefix ('= "git@github.com:"' for testing)
+new_config.mode ('= "file"' for talking to Ophelia website)
 new_config.api_url_template
 new_config.req_queue_length
 new_config.client_port
@@ -273,8 +276,8 @@ new_config.save()
 
 9) Get some test clients
    - Now that the database is up the arena will need some clients
-   - There is a file with some fake Stumped clients for testing purposes, 
-   - This file can be located at https://gist.githubusercontent.com/Daniel17sep/a2bede98d5c9d9b9b747299c59ef76eb/raw/4721564f0f2e2c6841367102c26558092d20db09/stumped.txt
+   - There is a file with some fake Chess clients for testing purposes, 
+   - This file can be located at https://gist.githubusercontent.com/Daniel17sep/c4a25a6d0ea36eaea09f/raw/6ed11f629258298a514d7532166487fee85ffe4e/chess_shellai_test.txt
    - You can also make your own using whatever clients you like, just follow the format in test file
    - All that needs to be down now is to run `./bin/python masterblaster/utilities/update_clients_from_gist.py `and pass the url as parameter. 
    
@@ -332,7 +335,7 @@ then one can go into the living_corders directory and
 bash kick.sh
 ```
 
-which will spinup a gladiator, which will then should begin runnning games. 
+which will spinup a gladiator, which will then should begin running games. 
     
 For actual running the arena its a bit more complicated. 
 The folder that the generate_gladiator_package creates will have to be tared.
@@ -340,10 +343,6 @@ Afterwhich the tar file has to be placed into the gladiator folder which may or 
 Thus you should have var/static/gladiator/gladiator_package.tgz
 Then you'll need to make sure that you have nginx all configured to use that folder as its static folder to serve files. 
  
-After which the gladiators can be started, 
-    - using `./bin/python masterblaster/spinup_arena_instances.py` (use --help to figure out what params you need). 
-These instructions have pretty much all assumed you are using the amazon ec2 instances, and have setup the proper permissions and have entered the correct keys and user names. 
-
 TODO: Add info about setting up the gladiator AMI
 
 14) Monitoring 
